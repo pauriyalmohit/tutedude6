@@ -1,0 +1,42 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2><i class="fa fa-map-marker"></i> <span id="location">...</span></h2>
+      <h6 id="weather">Loading...</h6>
+      <h4><span id="temp">--</span><sup>o</sup>C</h4>
+      <img src="" id="icon" />
+      <button onclick="window.location.reload()" class="refresh"><i class="fa fa-refresh"></i></button>
+    </div>
+  </div>
+
+  <script>
+    const API_KEY = "a8ba291afdab931c76b90a1575cbe9c4"; // Make sure this is correct
+    const CITY = "delhi";
+    const URL = `https://api.openweathermap.org/data/2.5/weather?q=${CITY}&appid=${API_KEY}`;
+
+    const request = new XMLHttpRequest();
+    request.open("GET", URL, true);
+    request.onload = function () {
+      if (request.status >= 200 && request.status < 400) {
+        const obj = JSON.parse(this.response);
+        document.getElementById("location").innerHTML = obj.name;
+        document.getElementById("weather").innerHTML = obj.weather[0].description;
+        document.getElementById("temp").innerHTML = Math.round(obj.main.temp - 273.15);
+        document.getElementById("icon").src = `https://openweathermap.org/img/w/${obj.weather[0].icon}.png`;
+      } else {
+        document.getElementById("weather").innerHTML = "Data not found";
+      }
+    };
+    request.send();
+  </script>
+</body>
+</html>
